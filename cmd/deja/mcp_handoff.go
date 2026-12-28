@@ -139,6 +139,18 @@ func handoffTargetForAgent(dir, sel, harness string, projects ...string) (model.
 		if len(kept) == 0 {
 			return model.Session{}, fmt.Sprintf("%q is withheld by this machine's trust policy", sel)
 		}
+		if project != "" {
+			cwd, _ := mcpWorkingDir()
+			handoffScope, _ := resolveQueryScope(QueryScopeInput{
+				IndexDir:   dir,
+				CWD:        cwd,
+				Project:    project,
+				Activation: policy.ActivationMCP,
+			})
+			if !query.ProjectAnyMatches(s.Project, s.From, handoffScope.Projects) {
+				return model.Session{}, fmt.Sprintf("%q is not in project %q", sel, project)
+			}
+		}
 		return kept[0], ""
 	}
 	cwd, err := mcpWorkingDir()
@@ -160,21 +172,24 @@ func handoffTargetForAgent(dir, sel, harness string, projects ...string) (model.
 		Activation:         policy.ActivationMCP,
 	})
 	names := handoffScope.Projects
-	for _, name := range names {
-		for _, m := range metas {
-			inScope := index.ProjectInScopeStrict(m.Project, name) || (project != "" && howProjectMatches(m.Project, []string{name}))
-			if !isHandoverMeta(m) || !inScope || app.ShouldExcludeSession(m.ID, m.Updated, handoffScope.ExcludeIDs, handoffScope.ExcludeUpTo) {
-				continue
-			}
-			if harness != "" && m.Harness != harness {
-				continue
-			}
-			if !metaVisible(pol, policy.ActivationMCP, m) {
-				continue
-			}
-			if newestMeta.ID == "" || m.Updated.After(newestMeta.Updated) || (m.Updated.Equal(newestMeta.Updated) && m.ID > newestMeta.ID) {
-				newestMeta = m
-			}
+	for _, m := range metas {
+		var inScope bool
+		if project != "" {
+			inScope = query.ProjectAnyMatches(m.Project, m.From, names)
+		} else {
+			inScope = projectMatchesAnyStrict(m.Project, names)
+		}
+		if !isHandoverMeta(m) || !inScope || app.ShouldExcludeSession(m.ID, m.Updated, handoffScope.ExcludeIDs, handoffScope.ExcludeUpTo) {
+			continue
+		}
+		if harness != "" && !strings.EqualFold(m.Harness, harness) {
+			continue
+		}
+		if !metaVisible(pol, policy.ActivationMCP, m) {
+			continue
+		}
+		if newestMeta.ID == "" || m.Updated.After(newestMeta.Updated) || (m.Updated.Equal(newestMeta.Updated) && m.ID > newestMeta.ID) {
+			newestMeta = m
 		}
 	}
 	var newest model.Session

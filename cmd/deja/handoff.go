@@ -147,12 +147,17 @@ func runHandoffJSON(dir string, o handoffArgs, stdout io.Writer) error {
 		}
 		return err
 	}
+	var projectOut string
+	if res.Found && res.Session.ID != "" {
+		projectOut = search.SafeLine(query.DisplayProject(res.Session.Project, res.Session.From))
+	}
 	enc := json.NewEncoder(stdout)
 	enc.SetIndent("", "  ")
 	return enc.Encode(wipJSON{
 		SchemaVersion: jsonout.Version,
 		Session:       search.SafeLine(res.Session.ID),
 		Harness:       res.Session.Harness,
+		Project:       projectOut,
 		Asked:         search.SafeText(res.Resume.Asked),
 		Decision:      search.SafeText(res.Resume.Decision),
 		Files:         safePaths(res.Resume.Files),
@@ -378,10 +383,19 @@ func handoffSourceFiltered(dir, prefix, project, harness string) (model.Session,
 			return model.Session{}, err
 		}
 	}
-	var scope []string
 	explicitProject := project != ""
+	var scope []string
 	if explicitProject {
-		scope = howScope("", project, false)
+		resolved, rerr := resolveQueryScope(QueryScopeInput{
+			CWD:        howCwd(),
+			Project:    project,
+			Harness:    harness,
+			Activation: policy.ActivationSearch,
+		})
+		if rerr != nil {
+			return model.Session{}, rerr
+		}
+		scope = resolved.Projects
 	} else {
 		scope = howScope(howCwd(), "", false)
 	}
@@ -396,21 +410,44 @@ func handoffSourceFiltered(dir, prefix, project, harness string) (model.Session,
 		if !ok {
 			return model.Session{}, noSessionMatches(dir, prefix)
 		}
-		if explicitProject && !handoffMatchesScope(s.Project, scope, true) {
+		if explicitProject && !query.ProjectAnyMatches(s.Project, s.From, scope) {
 			return model.Session{}, fmt.Errorf("handoff: session %s is in project %q, not %q", s.ID, s.Project, project)
 		}
 		return s, nil
+	}
+	res, werr := wipSessionFor(dir, project, harness)
+	if werr != nil {
+		return model.Session{}, werr
+	}
+	if res.Found {
+		return res.Session, nil
 	}
 	metas, err := index.AllMetaShared(dir)
 	if err != nil {
 		return model.Session{}, err
 	}
+	pol := policy.Load()
 	var newest index.SessionMeta
+	hidden := 0
 	for _, m := range metas {
-		if harness != "" && m.Harness != harness {
+		if !isHandoverMeta(m) {
 			continue
 		}
-		if !handoffMatchesScope(m.Project, scope, explicitProject) {
+		if harness != "" && !strings.EqualFold(m.Harness, harness) {
+			continue
+		}
+		inScope := handoffMatchesScope(m.Project, scope, false)
+		if explicitProject {
+			inScope = query.ProjectAnyMatches(m.Project, m.From, scope)
+		}
+		if !inScope {
+			continue
+		}
+		if pol.Ignored(m.Path, m.Project) {
+			continue
+		}
+		if !pol.Allows(policy.ActivationSearch, m.Project) || !pol.AllowsClientProject(activeClientForPolicy(), m.Project) {
+			hidden++
 			continue
 		}
 		if newest.ID == "" || m.Updated.After(newest.Updated) || (m.Updated.Equal(newest.Updated) && m.ID > newest.ID) {
@@ -421,6 +458,9 @@ func handoffSourceFiltered(dir, prefix, project, harness string) (model.Session,
 		if s, ok, err := index.FindByIdentity(dir, newest.Harness, newest.ID); err == nil && ok {
 			return s, nil
 		}
+	}
+	if hidden > 0 {
+		return model.Session{}, errors.New(strings.TrimPrefix(policyHiddenNote(policy.ActivationSearch, hidden), "deja: "))
 	}
 	if explicitProject && harness != "" {
 		return model.Session{}, fmt.Errorf("no %s session indexed for project %q — run `deja last --harness %s` to pick by id", harness, project, harness)
