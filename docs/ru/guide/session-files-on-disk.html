@@ -35,7 +35,7 @@
 <meta property="og:site_name" content="deja-vu">
 <link rel="apple-touch-icon" href="../../assets/icon.svg">
 <link rel="sitemap" type="application/xml" href="https://vshulcz.github.io/deja-vu/sitemap.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Как удалить чаты и сессии Claude Code (CLI)", "description": "Пошагово: как удалить один чат или все сессии Claude Code в ~/.claude/projects, почистить историю проекта, настроить cleanupPeriodDays и сохранить бэкап.", "url": "https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html", "inLanguage": "ru", "author": {"@type": "Person", "name": "vshulcz"}, "publisher": {"@type": "Person", "name": "vshulcz"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html"}, "isPartOf": {"@type": "WebSite", "name": "deja-vu", "url": "https://vshulcz.github.io/deja-vu/"}, "datePublished": "2026-11-01", "dateModified": "2026-11-01"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Как удалить чаты и сессии Claude Code (CLI)", "description": "Пошагово: как удалить один чат или все сессии Claude Code в ~/.claude/projects, почистить историю проекта, настроить cleanupPeriodDays и сохранить бэкап.", "url": "https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html", "inLanguage": "ru", "author": {"@type": "Person", "name": "vshulcz"}, "publisher": {"@type": "Person", "name": "vshulcz"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html"}, "isPartOf": {"@type": "WebSite", "name": "deja-vu", "url": "https://vshulcz.github.io/deja-vu/"}, "datePublished": "2026-11-01", "dateModified": "2026-12-28"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "deja-vu", "item": "https://vshulcz.github.io/deja-vu/"}, {"@type": "ListItem", "position": 2, "name": "Как удалить сессии Claude Code", "item": "https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html"}]}</script>
 </head>
 <body>
@@ -79,7 +79,7 @@
 
 <div class="save-first"><b>Перед запуском <code>rm</code> или <code>claude project purge</code>:</b> удалённый <code>.jsonl</code> навсегда пропадает из <code>claude --resume</code> и любого будущего поиска. Проиндексируйте историю с помощью <a href="https://github.com/vshulcz/deja-vu">deja-vu</a> за ~10 секунд (индекс занимает ~10% от исходного размера, секреты вырезаются) — тогда удалённые сессии останутся доступны для поиска, а <code>deja resume &lt;id&gt; --write-back</code> позволит вернуть нужную сессию обратно в <code>claude --resume</code>.</div>
 
-<h2>Команды для удаления сессий Claude Code</h2>
+<h2 id="how-to-delete-them">Команды для удаления сессий Claude Code</h2>
 <p>Начиная с Claude Code 2.1.126, удалить все сессии проекта целиком можно одной командой <code>claude project purge</code> (сначала запустите с <code>--dry-run</code>). Для удаления одной конкретной сессии отдельной команды в Claude Code нет — достаточно удалить её файл <code>.jsonl</code> или выбрать сессию в терминальном списке <a href="https://github.com/vshulcz/deja-vu">deja</a> (клавиша <code>D</code> или <code>deja delete &lt;id&gt;</code>).</p>
 <p>Команда <code>/clear</code> внутри чата ничего с диска не удаляет: она лишь открывает новую сессию с чистым контекстом, оставляя старый <code>.jsonl</code> на месте.</p>
 <pre># все сессии текущего проекта (сначала проверьте список через --dry-run)
@@ -100,12 +100,12 @@ deja delete &lt;session-id&gt;
 # автоочистка сессий старше N дней в ~/.claude/settings.json
 { "cleanupPeriodDays": 7 }</pre>
 
-<h2>Автоматическое удаление через 30 дней (cleanupPeriodDays)</h2>
+<h2 id="cleanup-period-days">Автоматическое удаление через 30 дней (cleanupPeriodDays)</h2>
 <p>По умолчанию Claude Code хранит транскрипты только <b>30 дней</b>, после чего фоновая очистка удаляет их без уведомлений. Если вы хотите хранить файлы дольше, увеличьте <code>cleanupPeriodDays</code> в <code>~/.claude/settings.json</code>:</p>
 <pre>{ "cleanupPeriodDays": 3650 }</pre>
 <p>Если вы используете <a href="https://github.com/vshulcz/deja-vu">deja-vu</a>, все проиндексированные сессии остаются в локальном индексе даже после того, как Claude Code удалит исходные <code>.jsonl</code>. Во вкладке <b>Deleted</b> интерактивного экрана <code>deja</code> можно просмотреть такие сессии и нажать <code>R</code> (или выполнить <code>deja resume &lt;id&gt; --write-back</code>), чтобы записать диалог обратно в <code>~/.claude/projects</code> для <code>claude --resume</code>.</p>
 
-<h2>Как освободить место без потери истории</h2>
+<h2 id="free-space-keep-history">Как освободить место без потери истории</h2>
 <p>Основной объём в <code>~/.claude/projects</code> занимают не сотни старых диалогов, а 5–10 гигантских сессий с длинным выводом сборщиков и тестов. Чтобы быстро освободить гигабайты:</p>
 <pre># найти файлы крупнее 50 МБ
 find ~/.claude/projects -name '*.jsonl' -size +50M -ls
