@@ -6,10 +6,59 @@
   <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/"></link>
   <link rel="self" type="application/atom+xml" href="https://vshulcz.github.io/deja-vu/feed.xml"></link>
   <link rel="hub" href="https://pubsubhubbub.appspot.com/"></link>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author>
     <name>vshulcz</name>
   </author>
+  <entry>
+    <title>How to Delete or Purge Codex CLI Sessions — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/guide/delete-codex-sessions.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/delete-codex-sessions.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>How to delete or purge Codex CLI sessions: codex delete &lt;id&gt;, codex archive, wiping ~/.codex/sessions and archived_sessions, and keeping history.jsonl.</summary>
+  </entry>
+  <entry>
+    <title>Clean Up Old Claude Code Sessions &amp; Free Disk — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/guide/delete-old-claude-sessions.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/delete-old-claude-sessions.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Safely delete old Claude Code sessions in ~/.claude/projects: why 30-day cleanup misses multi-GB subagent files, exact find/rm commands, and archiving.</summary>
+  </entry>
+  <entry>
+    <title>Claude Code: No conversation found with session ID — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/guide/no-conversation-found-claude-code.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/no-conversation-found-claude-code.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Claude Code CLI: claude --resume found no file under ~/.claude/projects. Five causes reproduced on 2.1.295, how to find the file, and how to write it back.</summary>
+  </entry>
+  <entry>
+    <title>How to Delete Claude Code Sessions (CLI, VS Code) — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/guide/session-files-on-disk.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/session-files-on-disk.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Delete a Claude Code session by removing its .jsonl in ~/.claude/projects, or run claude purge (CLI and VS Code). /clear leaves transcripts on disk.</summary>
+  </entry>
+  <entry>
+    <title>Как удалить чаты и сессии Claude Code (CLI) — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/ru/guide/session-files-on-disk.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Пошагово: как удалить один чат или все сессии Claude Code в ~/.claude/projects, почистить историю проекта, настроить cleanupPeriodDays и сохранить бэкап.</summary>
+  </entry>
+  <entry>
+    <title>怎么删掉 Claude Code 的旧会话 — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/zh/guide/delete-old-claude-sessions.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/zh/guide/delete-old-claude-sessions.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>find ~/.claude/projects -mtime +30 -delete 一条命令就能清掉，cleanupPeriodDays 则按时间自动清——以及为什么按时间删腾出的磁盘远比按大小删少。</summary>
+  </entry>
+  <entry>
+    <title>Claude Code：No conversation found with session ID — deja-vu</title>
+    <id>https://vshulcz.github.io/deja-vu/zh/guide/no-conversation-found-claude-code.html</id>
+    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/zh/guide/no-conversation-found-claude-code.html"></link>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>claude --resume 在 ~/.claude/projects 下没找到会话文件。五种原因，在 2.1.295 上复现，怎么找到那个文件，以及怎么把会话找回来。</summary>
+  </entry>
   <entry>
     <title>Persistent Memory MCP Server for Coding Agents — deja-vu</title>
     <id>https://vshulcz.github.io/deja-vu/guide/agents.html</id>
@@ -137,13 +186,6 @@
     <summary>Give FreeHand recall over every coding agent&#39;s sessions on this machine — MCP server, lifecycle hooks, skill, and AGENTS.md under ~/.freehand/.</summary>
   </entry>
   <entry>
-    <title>How to Delete Claude Code Sessions (CLI, VS Code) — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/session-files-on-disk.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/session-files-on-disk.html"></link>
-    <updated>2026-12-22T00:00:00Z</updated>
-    <summary>Delete a Claude Code session by removing its .jsonl in ~/.claude/projects, or run claude project purge (CLI and VS Code). /clear leaves transcripts on disk.</summary>
-  </entry>
-  <entry>
     <title>Where Claude Code, Codex and Cursor Store Chats — deja-vu</title>
     <id>https://vshulcz.github.io/deja-vu/guide/where-sessions-are-stored.html</id>
     <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/where-sessions-are-stored.html"></link>
@@ -247,47 +289,5 @@
     <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-codearts.html"></link>
     <updated>2026-12-21T00:00:00Z</updated>
     <summary>Index CodeArts Desktop sessions into deja-vu&#39;s local search, blame, digest, and cross-agent handoff across all coding agents on this machine.</summary>
-  </entry>
-  <entry>
-    <title>Add memory to CodeBuddy Code — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/memory-for-codebuddy.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-codebuddy.html"></link>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <summary>How to give CodeBuddy Code and WorkBuddy recall over every coding agent&#39;s sessions on this machine — MCP server, Claude-shape hooks, and status line.</summary>
-  </entry>
-  <entry>
-    <title>Add memory to CodeWhale: search old sessions — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/memory-for-codewhale.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-codewhale.html"></link>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <summary>CodeWhale keeps one JSON file per session under ~/.codewhale/sessions. Install extensions/codewhale or run deja install codewhale-auto for shared recall.</summary>
-  </entry>
-  <entry>
-    <title>Persistent Memory for Codex CLI (Hooks + MCP) — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/memory-for-codex.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-codex.html"></link>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Wire Codex CLI to 55 coding agents&#39; local transcripts via ~/.codex/config.toml MCP and ~/.codex/hooks.json (/hooks approval), with zero LLM or API keys.</summary>
-  </entry>
-  <entry>
-    <title>Add memory to Command Code: past sessions — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/memory-for-commandcode.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-commandcode.html"></link>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Command Code logs a session per project and starts each one cold. deja wires its MCP server, hooks, skill and command, and indexes every agent here.</summary>
-  </entry>
-  <entry>
-    <title>Add memory to Continue: every agent&#39;s sessions — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/memory-for-continue.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-continue.html"></link>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <summary>Continue has no hook that fires yet, so deja arrives as an MCP server in its assistant config, a skill it names on every turn, and a /deja command.</summary>
-  </entry>
-  <entry>
-    <title>Add memory to VS Code Copilot Chat — deja-vu</title>
-    <id>https://vshulcz.github.io/deja-vu/guide/memory-for-copilot-chat.html</id>
-    <link rel="alternate" type="text/html" href="https://vshulcz.github.io/deja-vu/guide/memory-for-copilot-chat.html"></link>
-    <updated>2026-12-21T00:00:00Z</updated>
-    <summary>How to give VS Code Copilot Chat recall over every agent&#39;s sessions on the machine, the mcp.json shape VS Code reads, and its hooks.</summary>
   </entry>
 </feed>
